@@ -1,5 +1,5 @@
 import random
-
+import time
 
 class Sensor:
     def __init__(self, sensor_id, sensor_type, unit, location, range_min, range_max, target, interval_seconds):
@@ -34,5 +34,18 @@ class Sensor:
 
         # Clamp within physical bounds
         self._current_value = max(self.range_min, min(self.range_max, self._current_value))
-
+        
         return round(self._current_value, 2)
+
+    def to_dict(self, site_id, equipment_id, equipment_type):
+        return {
+            "site_id": site_id,
+            "equipment_id": equipment_id,
+            "equipment_type": equipment_type,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "sensor_id": self.sensor_id,
+            "sensor_type": self.sensor_type,
+            "value": self.tick(),
+            "unit": self.unit,
+            "status": "OK"
+        }
