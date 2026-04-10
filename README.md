@@ -1,10 +1,10 @@
-# 🏭 Industrial Nexus — Simulateur CTA
+# Industrial Nexus — Simulateur CTA
 
 Simulateur Python d'une **Centrale de Traitement d'Air (CTA)** pour un jumeau numérique GTB.
 
 Génère des données capteurs réalistes (température, hygrométrie, pression, débit) et les publie en temps réel via **MQTT**.
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────┐        ┌──────────────┐
@@ -15,7 +15,7 @@ Génère des données capteurs réalistes (température, hygrométrie, pression,
 └─────────────────────────┘
 ```
 
-## 📦 Stack
+## Stack
 
 - **Python 3.11+**
 - **paho-mqtt** : client MQTT
@@ -23,7 +23,7 @@ Génère des données capteurs réalistes (température, hygrométrie, pression,
 - **SQLite** : buffer offline
 - **Streamlit** : dashboard scénarios
 
-## 🚀 Quickstart
+## Quickstart
 
 ### Prérequis
 - Python 3.11+
@@ -44,7 +44,7 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-## 📡 Capteurs simulés
+## Capteurs simulés
 
 | Capteur | Unité | Plage normale | Fréquence |
 |---------|-------|---------------|-----------|
@@ -61,7 +61,7 @@ python src/main.py
 | Vitesse moteur | Hz | 20–50 | 10s |
 | Pression eau glacée | bar | 1.5–4 | 10s |
 
-## 📂 Structure du projet
+## Structure du projet
 
 ```
 src/
@@ -86,7 +86,7 @@ tests/
 └── test_physics.py
 ```
 
-## 📝 Topics MQTT
+## Topics MQTT
 
 ```
 nexus/{site_id}/{equipment_id}/sensors/{sensor_type}
@@ -94,6 +94,6 @@ nexus/{site_id}/{equipment_id}/alarms/{alarm_type}
 nexus/{site_id}/{equipment_id}/scenarios/trigger
 ```
 
-## 📄 Licence
+## Licence
 
 MIT

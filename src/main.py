@@ -5,16 +5,14 @@ import random
 from sensor import Sensor
 
 client = paho.mqtt.client.Client(callback_api_version=paho.mqtt.client.CallbackAPIVersion.VERSION2)
-
 client.connect("localhost", 1883)
-
 client.loop_start()
 
 capteur_temp_soufflage = Sensor("TEMP_SOUF_01", "temperature", "°C", "soufflage", 12, 25, 19, 5)
 capteur_temp_reprise = Sensor("TEMP_REPR_01", "temperature", "°C", "reprise", 16, 28, 21, 5)
 
 while True:
-    
+
     message_soufflage = capteur_temp_soufflage.to_dict("site_001", "cta_001", "AHU")
     message_reprise = capteur_temp_reprise.to_dict("site_001", "cta_001", "AHU")
 
