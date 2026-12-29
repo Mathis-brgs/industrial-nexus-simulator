@@ -1,5 +1,5 @@
 import random
-import time
+from datetime import datetime, timezone
 
 class Sensor:
     def __init__(self, sensor_id, sensor_type, unit, location, range_min, range_max, target, interval_seconds):
@@ -42,7 +42,7 @@ class Sensor:
             "site_id": site_id,
             "equipment_id": equipment_id,
             "equipment_type": equipment_type,
-            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sensor_id": self.sensor_id,
             "sensor_type": self.sensor_type,
             "value": self.tick(),
