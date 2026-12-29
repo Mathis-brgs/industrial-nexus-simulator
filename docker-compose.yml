@@ -1,0 +1,17 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "127.0.0.1:1883:1883" # reachable from this machine only
+    restart: unless-stopped
+
+  simulator:
+    build: .
+    environment:
+      MQTT_HOST: mosquitto
+      TZ: Europe/Paris
+    depends_on:
+      - mosquitto
+    restart: unless-stopped

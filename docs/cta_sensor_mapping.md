@@ -4,11 +4,6 @@ Reference document mapping CTA components to simulated sensors.
 
 ---
 
-## CTA Schema
-
-
----
-
 ## CTA Components
 
 ```
@@ -17,7 +12,7 @@ Reference document mapping CTA components to simulated sensors.
       ▼                                                                   │
 ┌──────────┐  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐
 │ Registre │→ │Filtre  │→ │ Roue   │→ │Ventil. │→ │Batt.   │→ │Batt.   │→ SOUFFLAGE
-│   (4)    │  │G4 (5)  │  │Récup   │  │  (6)   │  │Chaude  │  │Froide  │
+│   (4)    │  │G4+F7(5)│  │Récup   │  │  (6)   │  │Chaude  │  │Froide  │
 └──────────┘  └────────┘  │ (10)   │  └────────┘  │  (8)   │  │  (7)   │
                           └────────┘               └────────┘  └────────┘
                                 │                                   │
@@ -26,85 +21,43 @@ Reference document mapping CTA components to simulated sensors.
   EXTRACTION ← Registre(4) ← Filtre(5) ← Ventilat.(6) ← REPRISE (3)
 ```
 
-### Sensor Placement (11)
-```
-[TEMP_EXT]     [TEMP_AN]                 [TEMP_SR]  [TEMP_SOUF] [HYGRO_SOUF] [P_SOUF]
-    │              │                     │            │           │          │
-    ▼              ▼                     ▼            ▼           ▼          ▼
-── AIR NEUF ── REGISTRE ── FILTRE ── ROUE ── VENTIL ── BATT.CH ── BATT.FR ── SOUFFLAGE ──
-
-── EXTRACTION ── REGISTRE ── FILTRE ── VENTIL ── REPRISE ──
-                                                    ▲           ▲
-                                                    │           │
-                                              [TEMP_REP]  [HYGRO_REP]
-
-                              [DETECT_FUMEE] → fermeture registres en cas d'incendie
-```
-
 ---
 
 ## Sensor Mapping
 
-### Temperature Sensors
-| Sensor ID       | Location              | Unit | Range       | Setpoint    | Interval |
-|-----------------|-----------------------|------|-------------|-------------|----------|
-| `TEMP_EXT_01`   | Air extérieur         | °C   | -10 – 40    | 15 (spring) | 30s      |
-| `TEMP_AN_01`    | Air neuf (entrée CTA) | °C   | -10 – 40    | 15          | 10s      |
-| `TEMP_SR_01`    | Sortie roue récup.    | °C   | -5 – 35     | 17          | 10s      |
-| `TEMP_SOUF_01`  | Soufflage (sortie)    | °C   | 12 – 28     | 19          | 5s       |
-| `TEMP_REP_01`   | Reprise               | °C   | 14 – 32     | 22          | 5s       |
+The range is the measuring range of the sensor: values are limited to it.
+The typical value is the one in normal winter operation.
 
-### Humidity Sensors
-| Sensor ID       | Location              | Unit | Range       | Setpoint | Interval |
-|-----------------|-----------------------|------|-------------|----------|----------|
-| `HYGRO_SOUF_01` | Soufflage             | %HR  | 20 – 80     | 50       | 10s      |
-| `HYGRO_REP_01`  | Reprise               | %HR  | 20 – 85     | 55       | 10s      |
-
-### Pressure Sensors
-| Sensor ID       | Location              | Unit | Range       | Setpoint | Interval |
-|-----------------|-----------------------|------|-------------|----------|----------|
-| `DP_G4_01`      | Filtre G4             | Pa   | 30 – 300    | 80       | 30s      |
-| `DP_F7_01`      | Filtre F7             | Pa   | 60 – 500    | 120      | 30s      |
-| `P_SOUF_01`     | Pression air soufflé  | Pa   | 50 – 500    | 250      | 10s      |
-| `P_EG_01`       | Circuit eau glacée    | bar  | 0.5 – 6     | 2.5      | 10s      |
-
-### Power & Speed Sensors
-| Sensor ID       | Location              | Unit | Range       | Setpoint | Interval |
-|-----------------|-----------------------|------|-------------|----------|----------|
-| `VIT_MOT_01`    | Ventilateur           | Hz   | 0 – 55      | 35       | 10s      |
-| `DEBIT_SOUF_01` | Débit air soufflé     | m³/h | 0 – 10000   | 5000     | 10s      |
-| `P_FROID_01`    | Batterie froide       | kW   | 0 – 120     | 0        | 10s      |
-| `P_CHAUD_01`    | Batterie chaude       | kW   | 0 – 150     | 45       | 10s      |
-
-### Safety Sensors
-| Sensor ID       | Location              | Unit    | Values      | Action                        |
-|-----------------|-----------------------|---------|-------------|-------------------------------|
-| `DETECT_FUM_01` | Gaine soufflage       | boolean | 0 / 1       | Fermeture registres (sécurité incendie) |
+| Sensor ID | Location | Unit | Range | Typical | Interval |
+|---|---|---|---|---|---|
+| `TEMP_SOUF_01` | Supply air | °C | -20 – 60 | 19 (setpoint) | 5s |
+| `TEMP_REP_01` | Return air | °C | -20 – 60 | 22 | 5s |
+| `TEMP_EXT_01` | Outdoor air | °C | -20 – 60 | 0 – 10 | 30s |
+| `HYGRO_SOUF_01` | Supply air | %RH | 0 – 100 | 20 – 45 | 10s |
+| `HYGRO_REP_01` | Return air | %RH | 0 – 100 | 20 – 45 | 10s |
+| `DP_G4_01` | G4 filter | Pa | 0 – 500 | 100, alarm above 200 | 30s |
+| `DP_F7_01` | F7 filter | Pa | 0 – 500 | 150 | 30s |
+| `DEBIT_SOUF_01` | Supply air | m³/h | 0 – 10000 | 5600 | 10s |
+| `P_CHAUD_01` | Heating coil | kW | 0 – 150 | 3 – 11 | 10s |
+| `P_FROID_01` | Cooling coil | kW | 0 – 120 | 0 | 10s |
+| `VIT_MOT_01` | Fan | Hz | 0 – 55 | 35 | 10s |
+| `P_EG_01` | Chilled water circuit | bar | 0 – 6 | 2.5 | 10s |
 
 ---
 
-## Physical Correlations (v2)
+## Physical Correlations
 
-| If...                          | Then...                              |
-|-------------------------------|--------------------------------------|
-| `VIT_MOT_01` ↑ (speed up)    | `DEBIT_SOUF_01` ↑ (more airflow)    |
-| `DP_G4_01` ↑ (filter clogged)| `DEBIT_SOUF_01` ↓ (restricted flow) |
-| `TEMP_EXT_01` ↑ (summer)     | `P_FROID_01` ↑, `P_CHAUD_01` → 0   |
-| `TEMP_EXT_01` ↓ (winter)     | `P_CHAUD_01` ↑, `P_FROID_01` → 0   |
-| `P_FROID_01` ↑ (cooling on)  | `TEMP_SOUF_01` ↓                    |
-| `P_CHAUD_01` ↑ (heating on)  | `TEMP_SOUF_01` ↑                    |
-| `DETECT_FUM_01` = 1 (smoke)  | Registres → fermés, ventilateurs → arrêt |
+| If... | Then... |
+|---|---|
+| Fan speed ↑ | Airflow ↑, filter pressure drops ↑ |
+| G4 filter clogged | G4 pressure drop ↑, airflow ↓ |
+| Outdoor temperature ↑ (summer) | Cooling power ↑, heating power → 0 |
+| Outdoor temperature ↓ (winter) | Heating power ↑, cooling power → 0 |
+| Cooling power ↑ | Chilled water pressure ↓ |
+| Supply air < 5 °C | Frost fault: fan stopped until manual reset |
 
----
+MQTT topics are described in the [README](../README.md#topics-mqtt).
 
-## MQTT Topics
+## Not simulated
 
-Each sensor publishes on:
-```
-nexus/site_001/cta_001/sensors/{sensor_type}_{location}
-```
-
-Subscribe to all sensors:
-```
-nexus/site_001/cta_001/sensors/#
-```
+Dampers, smoke detection, supply air pressure and the temperature after the heat recovery wheel have no sensor of their own.
