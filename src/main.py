@@ -5,7 +5,8 @@ import time
 import paho.mqtt.client as mqtt
 
 import config
-from sensor import Sensor
+from ahu import AirHandlingUnit
+from sensor import create_sensors
 
 log = logging.getLogger("simulator")
 
@@ -24,17 +25,20 @@ def main():
     client.connect_async(config.MQTT_HOST, config.MQTT_PORT)
     client.loop_start()
 
-    sensors = {
-        "temp_soufflage": Sensor("TEMP_SOUF_01", "temperature", "°C", "soufflage", 12, 28, 19, 5),
-        "temp_reprise": Sensor("TEMP_REP_01", "temperature", "°C", "reprise", 14, 32, 22, 5),
-    }
+    now = time.localtime()
+    ahu = AirHandlingUnit(config.OUTDOOR_AVERAGE, now.tm_hour * 3600 + now.tm_min * 60 + now.tm_sec)
+    sensors = create_sensors()
+    elapsed = 0
 
     while True:
+        ahu.step(1)
         if client.is_connected():
-            for topic, sensor in sensors.items():
-                message = sensor.to_dict(config.SITE_ID, config.EQUIPMENT_ID, config.EQUIPMENT_TYPE)
-                client.publish(f"{config.BASE_TOPIC}/sensors/{topic}", json.dumps(message, ensure_ascii=False))
-        time.sleep(5)
+            for sensor in sensors:
+                if sensor.is_due(elapsed):
+                    message = sensor.to_dict(ahu, config.SITE_ID, config.EQUIPMENT_ID, config.EQUIPMENT_TYPE)
+                    client.publish(f"{config.BASE_TOPIC}/sensors/{sensor.topic}", json.dumps(message, ensure_ascii=False))
+        elapsed += 1
+        time.sleep(1)
 
 
 if __name__ == "__main__":

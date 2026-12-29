@@ -9,3 +9,6 @@ EQUIPMENT_ID = os.getenv("EQUIPMENT_ID", "cta_001")
 EQUIPMENT_TYPE = "AHU"
 
 BASE_TOPIC = f"nexus/{SITE_ID}/{EQUIPMENT_ID}"
+
+# Average outdoor temperature of the simulated day, in °C
+OUTDOOR_AVERAGE = float(os.getenv("OUTDOOR_AVERAGE", "5"))
