@@ -5,6 +5,13 @@ services:
       - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
     ports:
       - "127.0.0.1:1883:1883" # reachable from this machine only
+    healthcheck: # healthy once the broker really answers
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/#", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+      start_interval: 1s
     restart: unless-stopped
 
   simulator:
@@ -13,5 +20,6 @@ services:
       MQTT_HOST: mosquitto
       TZ: Europe/Paris
     depends_on:
-      - mosquitto
+      mosquitto:
+        condition: service_healthy
     restart: unless-stopped

@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: docker compose up --build --detach
+      - run: docker compose up --build --wait
       - name: Receive one message from the simulator
         run: docker compose exec -T mosquitto mosquitto_sub -t 'nexus/#' -C 1 -W 60 -v
       - if: always()
